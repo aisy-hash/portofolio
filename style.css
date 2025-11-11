@@ -1,0 +1,239 @@
+/* ===== General Style ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #0b1220;
+  color: #fff;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  background: rgba(10, 17, 32, 0.95);
+  backdrop-filter: blur(5px);
+  padding: 18px 0;
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+  transition: background 0.4s ease;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+  color: #1e90ff;
+}
+
+/* ===== Glowing Button ===== */
+.btn {
+  background-blend-mode: color;
+  color: #ffffff;
+  border: 2px solid #1e90ff;
+  padding: 10px 28px;
+  border-radius: 100px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 0 12px rgba(30, 144, 255, 0.5);
+  background-color: rgba(30, 144, 255, 0.15);
+}
+
+.btn:hover {
+  background: #1e90ff;
+  box-shadow: 0 0 20px #1e90ff, 0 0 40px rgba(30, 144, 255, 0.6);
+  transform: scale(1.05);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  padding: 2px;
+  background: linear-gradient(90deg, #1e90ff, #00bfff, #1e90ff);
+  background-size: 200% 200%;
+  filter: blur(8px);
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.btn:hover::before {
+  opacity: 0.8;
+  animation: glowMove 3s linear infinite;
+}
+
+@keyframes glowMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== About Section ===== */
+.about-content {
+  background: linear-gradient(135deg, #162447, #1f2f5d);
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.5s ease;
+}
+
+/* ===== Projects Section ===== */
+.projects {
+  padding: 80px 20px;
+  background: #0b1220;
+  text-align: center;
+}
+
+.projects h2 {
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+
+/* Grid Layout for Cards */
+.projects .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+/* Project Card */
+.project-card {
+  background: #061f64c1;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 8px rgba(88, 107, 193, 0.25);
+  max-width: 400px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 15px rgba(30, 144, 255, 0.35);
+}
+
+.project-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Card Content */
+.project-card .card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.project-card .card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.project-card .card-text {
+  font-size: 0.9rem;
+  color: #ccc;
+  flex-grow: 1;
+}
+
+.project-card .btn {
+  align-self: center;
+  margin-top: 20px;
+}
+
+/* ===== Contact Section ===== */
+.contact {
+  background: linear-gradient(135deg, #162447, #1f2f5d);
+  padding: 80px 20px;
+}
+
+.contact h2 {
+  margin-bottom: 20px;
+}
+
+.contact p {
+  color: #ccc;
+}
+
+/* ===== Footer ===== */
+footer {
+  background: linear-gradient(270deg, #0e1a33, #0a1225, #0e1a33);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  color: #aaa;
+  padding: 25px 0;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.5);
+}
+
+footer .social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+footer .social-icons a {
+  color: #1e90ff;
+  font-size: 1.6rem;
+  transition: color 0.3s, transform 0.3s;
+}
+
+footer .social-icons a:hover {
+  color: #fff;
+  transform: scale(1.2);
+  text-shadow: 0 0 10px #1e90ff;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .project-card {
+    max-width: 100%;
+  }
+}
